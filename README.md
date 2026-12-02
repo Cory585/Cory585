@@ -17,7 +17,7 @@ Cybersecurity @ Northeastern University (2029) | New York -> Massachusetts
 
 **Oasis @ Northeastern · Team project**
 
-A professor and course discovery site for Northeastern students, with pages for about 9,300 professors. Each professor gets one profile that combines RateMyProfessors ratings, Reddit discussion, Northeastern's course schedule (every term since Fall 2021), the course catalog, and teaching awards. Search, filtering, and side-by-side comparison sit on top. React 19 + TypeScript on Vercel, Flask on Railway, PostgreSQL 16 + pgvector on an Oracle Cloud VM. AGPL-3.0.
+A professor and course discovery site for Northeastern students, with pages for 9,300+ professors. Each profile combines 43K+ RateMyProfessors ratings, about 9K Reddit mentions, Northeastern's course schedule (every term since Fall 2021), the course catalog, and teaching awards. Students sign in with Google to bookmark professors and courses and rate professors on the site. Search, filtering, side-by-side comparison, and a top-rated leaderboard sit on top. React 19 + TypeScript on Vercel, Flask on Railway, PostgreSQL 16 + pgvector on an Oracle Cloud VM. AGPL-3.0.
 
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black&style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)
