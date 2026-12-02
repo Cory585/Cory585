@@ -131,3 +131,51 @@ flowchart LR
 - *UI*: Side-by-side synced video player with skeleton overlay and per-phase score breakdown
 
 </details>
+
+---
+
+### <img src="assets/fantasy-cheat-code.svg" alt="" height="32" align="center"> Fantasy Cheat Code
+
+[GitHub](https://github.com/Cory585/Fantasy-Cheat-Code)
+
+**Solo project · v1.3.0**
+
+A set of fantasy football tools built on free public data from Sleeper, ESPN, and nflverse. It has a trade analyzer, start/sit calls, a draft planner that follows ESPN drafts live, tier lists, a player finder, an injury report, defense breakdowns, and side-by-side player comparison. Every call comes with the reasons behind it. FastAPI and SQLite on the backend, a plain HTML/CSS/JS frontend that installs as a PWA and works offline.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?logo=pydantic&logoColor=white&style=flat-square)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white&style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white&style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat-square)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white&style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white&style=flat-square)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white&style=flat-square)
+
+<details>
+<summary><b>Architecture</b></summary>
+
+```mermaid
+flowchart LR
+  S[Sleeper · ESPN<br/>nflverse · Open-Meteo] --> J[Sync + collect jobs<br/>rate-limited client]
+  J --> D[(Local data<br/>players.json + SQLite)]
+  D --> T[Train jobs<br/>K + DST ridge models]
+  T --> D
+  D -->|reloads on change| A[FastAPI<br/>rate limit, security headers]
+  A -->|on demand, cached| E[ESPN athlete API]
+  B[Browser<br/>static pages + service worker] -->|fetch JSON| A
+```
+
+</details>
+
+<details>
+<summary><b>How it works</b></summary>
+
+- *Trade values*: Each player's rest-of-season projection blends Sleeper and ESPN with recent form adjusted for strength of schedule. The value is points over replacement for your league size (FLEX and SUPERFLEX count), discounted for injury status, and the analyzer explains why each side wins or loses
+- *Kicker and DST models*: Ridge regressions on pre-game features only (Vegas totals and spreads, opponent sack and turnover rates, weather, dome, altitude). Features that point the wrong way are dropped and the rest refit, so every reason reads sensibly. They're backtested season by season, out of sample
+- *Draft and lineups*: A snake-draft planner shows who's likely available at each of your picks, warns when a position's top tier is about to run out, and follows an ESPN draft live over Server-Sent Events. Start/sit sets the best lineup for a week with confidence levels and reasons
+- *Security*: Per-IP rate limits, body-size limits, and security headers, profile keys for saved leagues, and a guard script in CI and git hooks that blocks secrets, forbidden files, and AI attribution. CI also runs gitleaks, ruff with bandit rules, and pip-audit
+- *Testing*: Unit, API, property, fuzz, stress, and Playwright browser tests, plus checks against real NFL history from 2018 to 2025. No test contacts an outside provider
+- *UI*: Light and dark mode, a color-blind-safe palette (Okabe-Ito colors, with meaning also given in text), shareable result cards drawn in the browser, and data freshness shown on every page
+
+</details>
